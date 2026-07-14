@@ -5,6 +5,7 @@ from sklearn.model_selection import train_test_split
 import joblib
 
 df = pd.read_csv('Loan_Default.csv')
+
 # Hapus kolom yang NaN-nya berkorelasi dengan target (data leakage)
 df = df.drop(columns=['ID', 'year', 'Interest_rate_spread', 'rate_of_interest', 'Upfront_charges', 'LTV', 'property_value', 'dtir1'])
 

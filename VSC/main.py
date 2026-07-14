@@ -1,10 +1,11 @@
-from pathlib import Path
+
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 import joblib
 import pandas as pd
 from sklearn.neural_network import MLPClassifier
+from pathlib import Path
 
 from fuzzy_engine import MAX_MONTHLY_INCOME_USD, calculate_fuzzy_decision
 
@@ -41,6 +42,7 @@ class DataNasabah(BaseModel):
 # ── Endpoint ─────────────────────────────────────────────
 @app.post("/hitung-kredit")
 def hitung_kelayakan_kredit(data: DataNasabah):
+    
     if len(data.features) != len(COL_ORDER):
         raise HTTPException(
             status_code=422,

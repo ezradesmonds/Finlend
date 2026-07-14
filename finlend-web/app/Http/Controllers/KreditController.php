@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 
 class KreditController extends Controller
 {
+    private const USD_TO_IDR = 16200;
+
     public function form()
     {
         return view('kredit.form');
@@ -34,12 +36,15 @@ class KreditController extends Controller
         $features = [];
         foreach ($fields as $f) {
             $val = $request->input($f, 0);
+            if (in_array($f, ['income', 'loan_amount'])) {
+                $val = ((float) $val) / self::USD_TO_IDR;
+            }
             $features[] = in_array($f, $cat_fields) ? (string) $val : (float) $val;
         }
 
         $payload = [
             'features'     => $features,
-            'gaji_bulanan' => (float) $request->input('income', 0),
+            'gaji_bulanan' => ((float) $request->input('income', 0)) / self::USD_TO_IDR,
         ];
 
         $ch = curl_init('http://127.0.0.1:8000/hitung-kredit');
@@ -54,6 +59,9 @@ class KreditController extends Controller
         curl_close($ch);
 
         $hasil = json_decode($response, true) ?? ['error' => 'Gagal terhubung ke AI Engine'];
+        $hasil['meta'] = [
+            'usd_to_idr' => self::USD_TO_IDR,
+        ];
 
         return view('kredit.hasil', ['hasil' => $hasil]);
     }

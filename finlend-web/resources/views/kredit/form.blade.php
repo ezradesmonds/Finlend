@@ -806,10 +806,10 @@
                         <div class="field span2">
                             <label>Penghasilan Bersih / Bulan</label>
                             <div class="input-wrap">
-                                <span class="prefix">$</span>
-                                <input type="number" name="income" min="0" placeholder="Contoh: 8000" required>
+                                <span class="prefix">Rp</span>
+                                <input type="number" name="income" min="0" max="324000000" placeholder="Contoh: 12000000" required>
                             </div>
-                            <span class="hint">Dalam satuan USD per bulan sesuai skala dataset.</span>
+                            <span class="hint">Masukkan Rupiah. Sistem mengonversi ke USD untuk perhitungan model.</span>
                         </div>
                         <div class="field span2">
                             <label>Tujuan Penggunaan Dana</label>
@@ -857,8 +857,8 @@
                         <div class="field span2">
                             <label>Jumlah Pinjaman</label>
                             <div class="input-wrap">
-                                <span class="prefix">$</span>
-                                <input type="number" name="loan_amount" min="10000" placeholder="Contoh: 296500" required>
+                                <span class="prefix">Rp</span>
+                                <input type="number" name="loan_amount" min="1000000" placeholder="Contoh: 250000000" required>
                             </div>
                         </div>
                         <div class="field">
@@ -1043,7 +1043,7 @@
             Security_Type: { direct:'Langsung (SHM/SHGB)', Indriect:'Tidak langsung' },
         };
         if (labels[name] && labels[name][val] !== undefined) return labels[name][val];
-        if (['income','loan_amount'].includes(name)) return '$' + Number(val || 0).toLocaleString();
+        if (['income','loan_amount'].includes(name)) return 'Rp ' + Number(val || 0).toLocaleString('id-ID');
         return val || '-';
     }
 
